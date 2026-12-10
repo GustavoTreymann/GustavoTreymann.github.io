@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gustavo Treymann portfólio</title>
+<meta name="claude:search" content="Portfólio de um analista de BI júnior com projetos de dados, automação e agentes de IA. A pessoa lê cada projeto com o problema, o que foi feito, as ferramentas e o resultado, e passa pelas telas reais de um sistema interno de gestão. Página branca e preta com uma faixa vermelha onde um fluxo de dados animado vai das fontes até a entrega.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE trabalho, para recrutador de BI: direto, com número
+   IDEA o fluxo de um workflow de automação: fontes → automação → IA → entrega
+   PICTURE faixa vermelha com o fluxo desenhado, um ponto percorrendo cada ligação
+   COLOUR branco, preto, vermelhão #ff4a1c como massa; noite vermelhão sobre #120d0b
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT título no alto, fluxo em faixa cheia abaixo; projetos em linhas largas com o mini fluxo ao lado */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4efec);--mut:light-dark(#555,#b9aea8);--line:light-dark(#e2e2e2,#33282330);--soft:light-dark(#f4f4f4,#1d1613);--red:#ff4a1c;--redk:light-dark(#d93a10,#ff6a42);--onred:#1a0904}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+h3{font-size:28px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(32px,5vw,72px)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+nav b{font:800 22px "Sofia Sans Condensed",sans-serif;margin-right:auto}
+nav a{text-decoration:none;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-block:clamp(28px,5vw,56px) 28px}
+.hero .role{font-size:20px;font-weight:600;margin:14px 0 10px}
+.hero p{color:var(--mut);font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.on{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--red);border-color:var(--red);color:var(--onred)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.nums div{border-top:3px solid var(--ink);padding-top:8px}
+.nums .big{font-size:clamp(36px,5vw,56px);white-space:nowrap}
+.nums span{display:block;font-size:14px;color:var(--mut)}
+.flow{background:var(--red);color:var(--onred)}
+.fig{position:relative;height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 14px "Instrument Sans",sans-serif}
+.flow .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;font-weight:600}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 56px;padding-block:40px;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:3px solid var(--ink)}
+.proj .tag{font-size:14px;font-weight:600;color:var(--redk);margin-bottom:6px}
+.proj h3{margin-bottom:12px}
+.proj dl{margin:0;display:grid;gap:12px}
+.proj dt{font-weight:600}
+.proj dd{margin:0;color:var(--mut)}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0}
+.steps li{display:flex;align-items:center}
+.steps li+li::before{content:"";width:22px;height:2px;background:var(--ink);margin-inline:4px}
+.steps span{padding:7px 12px;border:2px solid var(--ink);border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.steps li:last-child span{background:var(--red);border-color:var(--red);color:var(--onred)}
+.res{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:20px}
+.res b{display:block;font:800 34px/1 "Sofia Sans Condensed",sans-serif}
+.res small{font-size:14px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tools i{font-style:normal;font-size:14px;padding:3px 10px;background:var(--soft);border-radius:4px}
+.note{font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.grid h3{font-size:24px;border-top:3px solid var(--ink);padding-top:10px;margin-bottom:8px}
+.grid p{color:var(--mut);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.two ul{margin:0;padding-left:18px}
+.two li{margin-bottom:8px}
+footer{background:var(--ink);color:var(--bg)}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:end}
+footer h2{color:var(--bg)}
+footer .btn{border-color:var(--bg)}
+footer .btn.on{background:var(--bg);color:var(--ink)}
+footer .addr{font-size:15px;opacity:.8;margin-top:10px}
+@media(max-width:900px){.hero,.proj,.two{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:470px}nav b{width:100%}}
+.ecohead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:28px}
+.ecohead .tag{font-size:14px;font-weight:600;color:var(--redk);margin-bottom:6px}
+.ecohead p{color:var(--mut)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px "Instrument Sans",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;border-radius:10px;scrollbar-width:none}
+.shots figure{flex:0 0 100%;scroll-snap-align:start;margin:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--soft)}
+.shots .bar{display:flex;gap:6px;padding:9px 12px;border-bottom:2px solid var(--ink);background:var(--bg)}
+.shots .bar i{width:11px;height:11px;border-radius:50%;background:var(--line);border:1.5px solid var(--ink)}
+.shots .bar i:first-child{background:var(--red)}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.shotbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 4px}
+.shotbar .btn{background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+@media(max-width:900px){.ecohead{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tok{display:none}}
+</style></head><body>
+
+<header class="in">
+  <nav aria-label="Seções"><b>Gustavo Treymann</b><a href="#ecossistema">Ecossistema</a><a href="#projetos">Projetos</a><a href="#ferramentas">Ferramentas</a><a href="#formacao">Formação</a><a href="#contato">Contato</a></nav>
+  <div class="hero">
+    <div>
+      <h1>Transformo processos manuais em dados e automação</h1>
+      <p class="role">Analista de BI Jr. · Dados, automação e IA · Marília/SP</p>
+      <p>Mais de 3 anos em e-commerce. Monto ETLs, KPIs e painéis em Power BI, consulto dados com SQL e PySpark, e construo automações e agentes de IA que fazem o trabalho repetitivo de ponta a ponta, com uma pessoa aprovando o que importa.</p>
+      <div class="cta"><a class="btn on" href="#projetos">Ver projetos</a><a class="btn" href="#ecossistema">Ver o Ecossistema</a><a class="btn" href="https://github.com/GustavoTreymann">GitHub</a></div>
+    </div>
+    <div class="nums">
+      <div><span class="big">+100</span><span>automações em n8n, Power Automate e Python</span></div>
+      <div><span class="big">12</span><span>agentes de IA trabalhando em equipe</span></div>
+      <div><span class="big">8</span><span>canais de venda geridos, de Mercado Livre a Shein</span></div>
+      <div><span class="big">3+</span><span>anos com dados de e-commerce</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="flow band" aria-label="Como os projetos se ligam">
+  <div class="in">
+    <div class="fig" id="fig"><svg id="s" role="img" aria-label="Fluxo: fontes de dados (ERP, marketplaces, planilhas) passam por automação (n8n, Python, SQL e PySpark), por agentes de IA com aprovação humana, e viram entrega: painel, WhatsApp e anúncios."></svg></div>
+    <div class="cap"><span>O caminho que quase todo projeto meu segue: o dado sai de onde está, é tratado, a IA faz o que dá para fazer e uma pessoa aprova.</span></div>
+  </div>
+</section>
+
+<section class="band" id="ecossistema">
+  <div class="in">
+    <div class="ecohead">
+      <div>
+        <div class="tag">Projeto principal · sistema web em produção</div>
+        <h2>Ecossistema: o sistema interno que desenvolvi para a empresa</h2>
+        <p>Antes, vendas, tarefas, projetos e anúncios ficavam em ferramentas separadas, e ninguém via a operação inteira de uma vez. O Ecossistema junta tudo num só lugar: CRM com funil de negociações, tarefas em Kanban com cronômetro, projetos, produção de cada pessoa, relatórios, painel de Ads, Comitê de metas e permissões por cargo, com tema claro e escuro e uso no celular.</p>
+      </div>
+      <div class="res">
+        <div><b>131</b><small>pull requests entregues</small></div>
+        <div><b>85</b><small>tabelas no banco</small></div>
+        <div><b>150</b><small>arquivos de teste</small></div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Telas do Ecossistema" id="tabs"></div>
+    <div class="shots" id="shots" tabindex="0" aria-label="Telas do Ecossistema"></div>
+    <div class="shotbar"><p class="note" id="cap"></p><div class="cta" style="margin:0"><button class="btn" id="prev" aria-label="Tela anterior">←</button><button class="btn" id="next" aria-label="Próxima tela">→</button></div></div>
+    <p class="note">Telas reais do sistema, rodando com dados de demonstração. Nomes de clientes e a marca da empresa foram trocados.</p>
+    <div class="tools"><i>Next.js</i><i>React</i><i>TypeScript</i><i>Tailwind CSS</i><i>PostgreSQL</i><i>Prisma</i><i>JWT</i><i>Recharts</i><i>Vitest</i><i>Playwright</i></div>
+  </div>
+</section>
+
+<main class="in band" id="projetos">
+  <h2>Projetos</h2>
+  <p class="note">Projetos de trabalho aparecem sem nome de cliente e sem dado real.</p>
+  <div id="list"></div>
+</main>
+
+<section class="band" style="background:var(--soft)" id="ferramentas">
+  <div class="in">
+    <h2>Ferramentas que uso no dia a dia</h2>
+    <div class="grid" style="margin-top:24px">
+      <div><h3>Dados e BI</h3><p>Power BI com DAX, SQL, PySpark, Python com pandas, Excel. ETL, data profiling e modelagem de KPIs, como margem ponderada e meta alcançada por loja.</p></div>
+      <div><h3>Automação</h3><p>n8n, Power Automate, Python, APIs REST e webhooks. Integrações com ERPs e marketplaces: Mercado Livre, Amazon, Shopee, Magalu, Shein e Tray.</p></div>
+      <div><h3>IA</h3><p>Criação de agentes com ferramentas, memória e aprovação humana. Programo com Claude Code, Codex e Antigravity, revisando o que a IA escreve.</p></div>
+      <div><h3>Documentação</h3><p>Cada sistema tem suas notas no Obsidian: visão geral, stack, como publicar e histórico de entregas. Quem chega depois entende sem precisar me perguntar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="in band" id="formacao">
+  <div class="two">
+    <div>
+      <h2>Formação</h2>
+      <ul>
+        <li><b>Bacharelado em Ciência de Dados</b>, UNIVESP (em andamento)</li>
+        <li><b>Técnico em Eletroeletrônica</b>, SENAI (2 anos)</li>
+        <li><b>Curso de n8n</b>, Guilherme Lazarotto (150 h, 2025)</li>
+        <li><b>Microsoft Power BI</b>, SENAI (20 h, 2024)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Destaques</h2>
+      <ul>
+        <li>Instrutor do curso "n8n na prática" (2025), com Gabriel dos Santos, na Unimar, Univem e Fatec, em Marília/SP.</li>
+        <li>Ponto focal do setor de projetos: lidero a equipe e o suporte a ERPs, marketplaces e hubs integradores.</li>
+        <li>Premiado pela Samsung, via Mega Center, por alto desempenho em prova técnica.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contato">
+  <div class="in">
+    <div>
+      <h2>Vamos conversar</h2>
+      <p>Procuro vaga de Analista de BI ou Dados Jr., presencial em Marília ou remota.</p>
+      <p class="addr">gustavotreymann@hotmail.com</p>
+    </div>
+    <div class="cta"><a class="btn on" href="mailto:gustavotreymann@hotmail.com">Mandar e-mail</a><a class="btn" href="https://github.com/GustavoTreymann">GitHub</a></div>
+  </div>
+</footer>
+
+<script>
+{
+const P=[
+ {tag:'Integração · Node.js e TypeScript',t:'Publicação automática de produtos do ERP no Mercado Livre',
+  prob:'Centenas de produtos estavam cadastrados no ERP Tiny, mas não anunciados. Fazer anúncio por anúncio levaria semanas.',
+  fiz:'Escrevi um script que lê o catálogo pela API do Tiny, separa os produtos-pai das variações, preenche os atributos que cada categoria exige, cria tabelas de medidas e publica no Mercado Livre. Produtos com erro na origem, como estoque negativo, ficam de fora com o motivo anotado.',
+  steps:['Tiny ERP','Limpeza','Atributos','Mercado Livre'],
+  res:[['14.625','registros lidos'],['742','produtos-pai achados'],['300+','anúncios publicados']],
+  tools:['Node.js','TypeScript','API Tiny','API Mercado Livre','OAuth']},
+ {tag:'Automação · n8n',t:'Bot de ofertas que posta sozinho em grupos de WhatsApp',
+  prob:'Postar ofertas com link de afiliado em vários grupos, todos os dias, toma horas e para quando a pessoa para.',
+  fiz:'Montei seis fluxos no n8n: um coletor que busca ofertas de hora em hora, um postador que manda a cada 15 minutos com pausa entre grupos, uma entrada que leva o novo membro ao grupo com vaga e cria o próximo quando todos lotam, e um validador que apaga oferta vencida.',
+  steps:['Mercado Livre','Coletor','Postador','Grupos'],
+  res:[['193','testes automatizados'],['2','nichos no ar'],['15 min','entre postagens']],
+  tools:['n8n','Evolution API','Data Tables','JavaScript','Webhooks']},
+ {tag:'Agentes de IA',t:'Equipe de 12 agentes que produz vídeos para 3 canais',
+  prob:'Um vídeo passa por pesquisa, roteiro, narração, montagem, revisão e publicação. Feito por uma pessoa só, cada etapa vira gargalo.',
+  fiz:'Criei uma equipe de agentes, cada um com uma função e regras escritas: roteirista que checa fatos, narrador com a minha voz clonada num modelo local, montador, revisor, avaliador de retenção, publicador e um diretor que aprova ou devolve em cada portão. Nada vai ao ar sem passar pelo revisor.',
+  steps:['Roteiro','Narração','Montagem','Revisão','Publicação'],
+  res:[['12','agentes'],['3','canais'],['4','portões de aprovação']],
+  tools:['Claude Code','Subagentes','VoxCPM2 local','Whisper','ffmpeg']},
+ {tag:'Automação com IA · redes sociais',t:'Social media automatizado para um perfil do Instagram',
+  prob:'Manter um perfil do Instagram ativo pede ideia, legenda e arte todos os dias. Feito à mão, o perfil para quando falta tempo.',
+  fiz:'Montei um fluxo que escolhe o tema do dia, escreve a legenda com IA, gera a arte e deixa a postagem pronta para o Instagram, no formato e no tom do perfil.',
+  steps:['Tema','Legenda com IA','Arte','Instagram'],
+  res:[],
+  tools:['n8n','IA generativa','Geração de imagem','API do Instagram']},
+ {tag:'Automação com IA · conteúdo',t:'Blog 100% automatizado com IA',
+  prob:'Um blog só traz visita se publicar com frequência, e escrever artigo toda semana toma horas.',
+  fiz:'Criei uma automação que escolhe o tema, escreve o artigo com IA, cria a imagem de capa e publica no blog sozinha, sem ninguém digitar nada.',
+  steps:['Tema','Artigo com IA','Imagem','Publicação'],
+  res:[],
+  tools:['n8n','IA generativa','Geração de imagem','API do blog']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('list').innerHTML=P.map(p=>`<article class="proj">
+ <div><div class="tag">${esc(p.tag)}</div><h3>${esc(p.t)}</h3>
+  <ol class="steps" aria-label="Fluxo">${p.steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>
+  ${p.res.length?`<div class="res">${p.res.map(r=>`<div><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div>`).join('')}</div>`:''}
+  ${p.link?`<div class="cta"><a class="btn on" href="${esc(p.link[0])}">${esc(p.link[1])}</a></div>`:''}</div>
+ <dl><div><dt>O problema</dt><dd>${esc(p.prob)}</dd></div><div><dt>O que eu fiz</dt><dd>${esc(p.fiz)}</dd></div>
+  <div><dt>Ferramentas</dt><dd class="tools">${p.tools.map(t=>`<i>${esc(t)}</i>`).join('')}</dd></div></dl>
+</article>`).join('');
+
+const S=[['dashboard','Dashboard','Visão da operação: atrasos, aprovações, produção da semana e funil comercial.'],['crm','CRM','Funil de negociações em quadro, com filtros por tipo e por responsável.'],['tarefas','Tarefas','Kanban de tarefas com prioridade, prazo, checklist, subtarefas e aprovação.'],['projetos','Projetos','Projetos com progresso, prazo, horas e equipe de cada um.'],['producao','Minha produção','O que cada pessoa entregou, horas produtivas e rotinas.'],['relatorios','Relatórios','Performance comercial, leitura do período e funis de venda, com exportação.'],['empresas','Empresas','Cadastro de clientes com documento, cidade, segmento e negociações.'],['equipe','Equipe','Usuários, departamentos, cargos, jornada e permissões.'],['automacoes','Automações','Regras do tipo "quando isso acontecer, faça aquilo".'],['dashboard-escuro','Tema escuro','O mesmo sistema no tema escuro.'],['tarefas-escuro','Tarefas no escuro','Kanban de tarefas no tema escuro.']];
+const sh=document.getElementById('shots'),tb=document.getElementById('tabs'),cap=document.getElementById('cap');
+sh.innerHTML=S.map((x,i)=>`<figure id="tela-${i}"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="eco/${x[0]}.webp" width="1440" height="900" alt="Tela ${esc(x[1])} do Ecossistema" loading="${i?'lazy':'eager'}"></figure>`).join('');
+tb.innerHTML=S.map((x,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${esc(x[1])}</button>`).join('');
+let cur=0;
+const mark=i=>{cur=i;cap.textContent=S[i][2];tb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j==i))};
+const go=i=>{i=(i+S.length)%S.length;sh.scrollTo({left:sh.clientWidth*i+16*i,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});mark(i)};
+tb.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+sh.onkeydown=e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)};
+let st;sh.onscroll=()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(sh.scrollLeft/(sh.clientWidth+16));if(i!=cur)mark(i)},120)};
+mark(0);
+
+const C=[['Fontes',['ERP','Marketplaces','Planilhas']],['Automação',['n8n','Python','SQL · PySpark']],['IA',['Agentes','Aprovação']],['Entrega',['Power BI','WhatsApp','Anúncios']]];
+const s=document.getElementById('s'),fig=document.getElementById('fig');
+const draw=()=>{
+ const W=fig.clientWidth,H=fig.clientHeight,v=W<600,ink='#1a0904',lt='#fff';
+ const pos=[];let o='';
+ C.forEach((c,i)=>{
+  const n=c[1].length;
+  if(!v){const cw=(W-20)/C.length,x=10+cw*i+cw/2,bw=Math.min(170,cw-36),top=52,gap=(H-top-20)/n;
+   o+=`<text x="${x}" y="22" text-anchor="middle" fill="${ink}" style="font:800 22px 'Sofia Sans Condensed',sans-serif">${c[0]}</text>`;
+   pos.push(c[1].map((t,j)=>({t,x,y:top+gap*j+gap/2,w:bw,h:44})));}
+  else{const rh=(H-10)/C.length,y=10+rh*i,bw=Math.min(120,(W-16-(n-1)*8)/n);
+   o+=`<text x="0" y="${y+16}" fill="${ink}" style="font:800 20px 'Sofia Sans Condensed',sans-serif">${c[0]}</text>`;
+   const tot=n*bw+(n-1)*8,x0=(W-tot)/2;
+   pos.push(c[1].map((t,j)=>({t,x:x0+j*(bw+8)+bw/2,y:y+rh*.62,w:bw,h:40})));}
+ });
+ let k=0;
+ for(let i=0;i<pos.length-1;i++)pos[i].forEach(a=>pos[i+1].forEach(b=>{
+  const d=v?`M${a.x},${a.y+a.h/2}C${a.x},${(a.y+b.y)/2} ${b.x},${(a.y+b.y)/2} ${b.x},${b.y-b.h/2}`
+          :`M${a.x+a.w/2},${a.y}C${(a.x+b.x)/2},${a.y} ${(a.x+b.x)/2},${b.y} ${b.x-b.w/2},${b.y}`;
+  o+=`<path d="${d}" fill="none" stroke="${ink}" stroke-opacity=".35" stroke-width="1.5"/>`;
+  if(k++%2==0)o+=`<circle class="tok" r="4" fill="${lt}"><animateMotion dur="${2.4+(k%5)*.4}s" begin="${(k%7)*.3}s" repeatCount="indefinite" path="${d}"/></circle>`;
+ }));
+ pos.forEach((col,i)=>col.forEach(b=>{
+  const last=i==pos.length-1;
+  o+=`<rect x="${b.x-b.w/2}" y="${b.y-b.h/2}" width="${b.w}" height="${b.h}" rx="${b.h/2}" fill="${last?ink:lt}" stroke="${ink}" stroke-width="2"/>`+
+     `<text x="${b.x}" y="${b.y+5}" text-anchor="middle" fill="${last?lt:ink}"${v?' style="font-size:13px"':''}>${b.t}</text>`;
+ }));
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
+</body></html>
