@@ -137,7 +137,7 @@ footer .addr{font-size:15px;opacity:.8;margin-top:10px}
     <div class="shots" id="shots" tabindex="0" aria-label="Telas do Ecossistema"></div>
     <div class="shotbar"><p class="note" id="cap"></p><div class="cta" style="margin:0"><button class="btn" id="prev" aria-label="Tela anterior">←</button><button class="btn" id="next" aria-label="Próxima tela">→</button></div></div>
     <p class="note">Telas reais do sistema, rodando com dados de demonstração. Nomes de clientes e a marca da empresa foram trocados.</p>
-    <div class="tools"><i>Next.js</i><i>React</i><i>TypeScript</i><i>Tailwind CSS</i><i>PostgreSQL</i><i>Prisma</i><i>JWT</i><i>Recharts</i><i>Vitest</i><i>Playwright</i></div>
+    <div class="tools"><i>Tailwind CSS</i><i>PostgreSQL</i><i>Prisma</i><i>JWT</i><i>Recharts</i><i>Vitest</i><i>Playwright</i></div>
   </div>
 </section>
 
@@ -195,12 +195,12 @@ footer .addr{font-size:15px;opacity:.8;margin-top:10px}
 <script>
 {
 const P=[
- {tag:'Integração · Node.js e TypeScript',t:'Publicação automática de produtos do ERP no Mercado Livre',
+ {tag:'Integração · Node.js',t:'Publicação automática de produtos do ERP no Mercado Livre',
   prob:'Centenas de produtos estavam cadastrados no ERP Tiny, mas não anunciados. Fazer anúncio por anúncio levaria semanas.',
   fiz:'Escrevi um script que lê o catálogo pela API do Tiny, separa os produtos-pai das variações, preenche os atributos que cada categoria exige, cria tabelas de medidas e publica no Mercado Livre. Produtos com erro na origem, como estoque negativo, ficam de fora com o motivo anotado.',
   steps:['Tiny ERP','Limpeza','Atributos','Mercado Livre'],
   res:[['14.625','registros lidos'],['742','produtos-pai achados'],['300+','anúncios publicados']],
-  tools:['Node.js','TypeScript','API Tiny','API Mercado Livre','OAuth']},
+  tools:['Node.js','API Tiny','API Mercado Livre','OAuth']},
  {tag:'Automação · n8n',t:'Bot de ofertas que posta sozinho em grupos de WhatsApp',
   prob:'Postar ofertas com link de afiliado em vários grupos, todos os dias, toma horas e para quando a pessoa para.',
   fiz:'Montei seis fluxos no n8n: um coletor que busca ofertas de hora em hora, um postador que manda a cada 15 minutos com pausa entre grupos, uma entrada que leva o novo membro ao grupo com vaga e cria o próximo quando todos lotam, e um validador que apaga oferta vencida.',
