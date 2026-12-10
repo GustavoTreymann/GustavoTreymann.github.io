@@ -151,7 +151,7 @@ footer .addr{font-size:15px;opacity:.8;margin-top:10px}
   <div class="in">
     <h2>Ferramentas que uso no dia a dia</h2>
     <div class="grid" style="margin-top:24px">
-      <div><h3>Dados e BI</h3><p>Power BI com DAX, SQL, PySpark, Python com pandas, Excel. ETL, data profiling e modelagem de KPIs, como margem ponderada e meta alcançada por loja.</p></div>
+      <div><h3>Dados e BI</h3><p>Power BI com DAX, SQL, PySpark, Python com Pandas e Scikit-learn, Excel. Machine Learning com validação temporal. ETL, data profiling e modelagem de KPIs, como margem ponderada e meta alcançada por loja.</p></div>
       <div><h3>Automação</h3><p>n8n, Power Automate, Python, APIs REST e webhooks. Integrações com ERPs e marketplaces: Mercado Livre, Amazon, Shopee, Magalu, Shein e Tray.</p></div>
       <div><h3>IA</h3><p>Criação de agentes com ferramentas, memória e aprovação humana. Programo com Claude Code, Codex e Antigravity, revisando o que a IA escreve.</p></div>
       <div><h3>Documentação</h3><p>Cada sistema tem suas notas no Obsidian: visão geral, stack, como publicar e histórico de entregas. Quem chega depois entende sem precisar me perguntar.</p></div>
@@ -195,6 +195,13 @@ footer .addr{font-size:15px;opacity:.8;margin-top:10px}
 <script>
 {
 const P=[
+ {tag:'Machine Learning · Python',t:'Previsão de casos de dengue 4 semanas à frente',
+  prob:'A vigilância em saúde precisa de antecedência para montar mutirão, equipe e insumos. Olhando só os casos de hoje, o pico é percebido tarde e a queda também.',
+  fiz:'Juntei 622 semanas de dados públicos do InfoDengue para Marília (casos, Rt e clima), fiz a análise exploratória e criei variáveis só com o que se sabe na semana da previsão. Comparei Ridge, Random Forest e Gradient Boosting com validação temporal (TimeSeriesSplit) e testei em 2024–2026, nas duas maiores epidemias da série. Prever o crescimento, e não o número de casos, foi o que fez o modelo funcionar num surto maior que tudo do treino.',
+  steps:['InfoDengue','Pandas','Scikit-learn','Previsão'],
+  res:[['26%','menos erro que a linha de base'],['100%','de precisão nos alertas de surto'],['622','semanas analisadas']],
+  link:['https://github.com/GustavoTreymann/previsao-dengue-marilia','Ver código e análise'],
+  tools:['Python','Pandas','Scikit-learn','Random Forest','Matplotlib','Jupyter']},
  {tag:'Integração · Node.js',t:'Publicação automática de produtos do ERP no Mercado Livre',
   prob:'Centenas de produtos estavam cadastrados no ERP Tiny, mas não anunciados. Fazer anúncio por anúncio levaria semanas.',
   fiz:'Escrevi um script que lê o catálogo pela API do Tiny, separa os produtos-pai das variações, preenche os atributos que cada categoria exige, cria tabelas de medidas e publica no Mercado Livre. Produtos com erro na origem, como estoque negativo, ficam de fora com o motivo anotado.',
